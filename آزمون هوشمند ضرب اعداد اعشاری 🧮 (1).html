@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>آزمون هوشمند ضرب اعداد اعشاری 🧮</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#eef0ff;--bg2:#fdeefb;--card:#fff;--text:#1d1b3a;--muted:#6a6890;--a:#6c5ce7;--a2:#a855f7;--ok:#16a34a;--bad:#dc2626;--line:#dcd9f5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0e0c24;--bg2:#1c1040;--card:#1a1740;--text:#ece9ff;--muted:#a29fd0;--a:#8b7dff;--a2:#c084fc;--ok:#4ade80;--bad:#f87171;--line:#34306a;color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:480px;padding:12px}
+.hide{display:none!important}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px;text-align:center;margin-top:10px;box-shadow:0 8px 30px rgba(108,92,231,.12)}
+h1{margin:4px 0 6px;font-size:1.45rem;font-weight:900;background:linear-gradient(90deg,var(--a),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.big{font-size:3.2rem}
+p{margin:6px 0}
+.note{font-size:.85rem;color:var(--muted)}
+input{font:inherit;font-size:1.1rem;width:100%;padding:13px;border-radius:12px;border:2px solid var(--line);background:var(--bg1);color:var(--text);text-align:center;margin:12px 0}
+.btn{display:block;width:100%;font:inherit;font-size:1.05rem;font-weight:700;padding:13px;border:0;border-radius:14px;background:linear-gradient(90deg,var(--a),var(--a2));color:#fff;cursor:pointer;margin-top:10px}
+.btn:disabled{opacity:.45}.btn.alt{background:var(--muted)}
+.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.chip{background:var(--bg1);border:1.5px solid var(--line);border-radius:20px;padding:3px 11px;font-size:.8rem;font-weight:700}
+ul{text-align:right;font-size:.88rem;color:var(--muted);padding-right:20px;margin:8px 0}
+.top{display:flex;justify-content:space-between;gap:6px;margin-bottom:8px}
+.top b{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:3px 12px;font-size:.85rem}
+.seg{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-bottom:8px}
+.seg i{height:8px;border-radius:4px;background:var(--line)}.seg i.ok{background:var(--ok)}.seg i.bad{background:var(--bad)}.seg i.cur{background:var(--a);animation:pl 1s infinite alternate}
+@keyframes pl{to{opacity:.4}}
+.warn{background:#fef3c7;color:#92400e;border-radius:12px;padding:8px;font-size:.85rem;font-weight:700;text-align:center;margin-bottom:8px}
+.qc{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 8px 30px rgba(108,92,231,.12)}
+.qh{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ring{width:58px;height:58px}.ring circle{fill:none;stroke-width:5}.rb{stroke:var(--line)}
+.rf{stroke:var(--a);stroke-dasharray:138.2;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset .25s linear,stroke .3s}
+.ring text{fill:var(--text);font-size:14px;font-weight:800;font-family:inherit}
+.qt{margin:10px 0 2px;font-weight:700;line-height:1.9;min-height:10px}
+.expr{direction:ltr;unicode-bidi:isolate;font-size:2.1rem;font-weight:900;text-align:center;margin:8px 0;min-height:48px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{font:inherit;font-size:1.3rem;font-weight:700;padding:13px 6px;border-radius:14px;border:2px solid var(--line);background:var(--bg1);color:var(--text);cursor:pointer;direction:ltr;unicode-bidi:isolate;min-height:58px}
+.opt:active{transform:scale(.96)}.opt:disabled{cursor:default}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.dsp{direction:ltr;font-size:1.8rem;font-weight:900;text-align:center;border:2px dashed var(--a);border-radius:14px;padding:10px;min-height:58px;margin-bottom:8px;letter-spacing:2px}
+.dsp.e{color:var(--muted);font-size:1rem;font-weight:400;letter-spacing:0;line-height:2.4}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pad button{font:inherit;font-size:1.5rem;font-weight:700;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg1);color:var(--text);cursor:pointer}
+.pad button:active{background:var(--a);color:#fff}
+.fb{margin-top:10px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;text-align:center}
+.fb .t{font-weight:900;font-size:1.05rem}.fb .x{direction:rtl;font-size:.85rem;color:var(--muted);margin-top:6px;line-height:1.9}
+.rr{width:150px;height:150px;margin:6px auto;display:block}.rr circle{fill:none;stroke-width:10}
+.rr .f{stroke:var(--a);stroke-dasharray:377;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center}
+.rr text{fill:var(--text);font-weight:900;font-family:inherit}
+.lv{display:grid;grid-template-columns:70px 1fr 40px;gap:8px;align-items:center;font-size:.8rem;margin:5px 0}
+.lv .bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}.lv .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--a2))}
+.code{direction:auto;background:var(--bg1);border:2px dashed var(--a);border-radius:12px;padding:12px;margin:10px 0;font-weight:700;word-break:break-all;user-select:all;font-size:.9rem}
+textarea{font:inherit;width:100%;min-height:110px;border-radius:12px;border:2px solid var(--line);background:var(--bg1);color:var(--text);padding:10px;direction:ltr;text-align:left}
+.tw{overflow-x:auto;margin:10px 0}.tb{width:100%;border-collapse:collapse;font-size:.8rem}.tb th,.tb td{border:1px solid var(--line);padding:5px;white-space:nowrap}
+.tb .no{color:var(--bad);font-weight:700}.tb .yes{color:var(--ok);font-weight:700}
+.tlink{display:block;margin:16px auto 6px;background:none;border:0;color:var(--muted);font:inherit;font-size:.8rem;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="card" id="s0">
+<div class="big">🧮</div>
+<h1>آزمون هوشمند ضرب اعداد اعشاری</h1>
+<div class="chips"><span class="chip">۲۰ سؤال</span><span class="chip">🤖 تطبیقی</span><span class="chip">⏱️ زمان‌دار</span><span class="chip">🔒 فقط یک بار</span></div>
+<ul>
+<li>سؤال‌ها با عملکرد تو هوشمند سخت‌تر یا آسون‌تر می‌شن.</li>
+<li>سؤال‌های هر نفر مخصوص خودشه و با بقیه فرق داره.</li>
+<li>جواب‌های عددی رو با صفحه‌کلید داخل آزمون بنویس (ممیز: «/»).</li>
+<li>خروج از صفحه‌ی آزمون ثبت می‌شه و معلم می‌بینه.</li>
+<li>آخر آزمون رمزینه‌ات رو کپی کن و برای معلم بفرست.</li>
+</ul>
+<input id="nm" maxlength="40" placeholder="نام و نام خانوادگی" autocomplete="off">
+<button class="btn" id="go" disabled>شروع آزمون 🚀</button>
+</div>
+
+<div class="hide" id="ex" oncopy="return false" oncontextmenu="return false">
+<div class="top"><b id="who"></b><b id="pt"></b><b id="stk"></b></div>
+<div class="seg" id="seg"></div>
+<div class="warn hide" id="warn"></div>
+<div class="qc">
+<div class="qh"><div><span class="chip" id="qn"></span> <span class="chip" id="lvl"></span></div>
+<svg class="ring" viewBox="0 0 50 50"><circle class="rb" cx="25" cy="25" r="22"/><circle class="rf" id="rf" cx="25" cy="25" r="22"/><text id="rt" x="25" y="30" text-anchor="middle"></text></svg></div>
+<div class="qt" id="qt"></div>
+<div class="expr" id="expr"></div>
+<div id="ans"></div>
+</div>
+<div class="fb hide" id="fb"><div class="t" id="fbt"></div><div class="x" id="fbx"></div><button class="btn" id="next">سؤال بعدی ➜</button></div>
+</div>
+
+<div class="card hide" id="end">
+<div id="emoji" class="big"></div>
+<h1 id="endt"></h1>
+<svg class="rr" viewBox="0 0 140 140"><circle class="rbk" cx="70" cy="70" r="60" style="stroke:var(--line)"/><circle class="f" id="rrf" cx="70" cy="70" r="60"/><text x="70" y="78" text-anchor="middle" font-size="30" id="rrt"></text><text x="70" y="100" text-anchor="middle" font-size="12" style="fill:var(--muted)">درست</text></svg>
+<p id="ends"></p>
+<div id="lvb"></div>
+<p class="note">این رمزینه رو کپی کن و برای معلم بفرست 👇</p>
+<div class="code" id="code"></div>
+<button class="btn" id="copy">📋 کپی رمزینه</button>
+<p class="note">🔒 هر دانش‌آموز فقط یک بار می‌تونه آزمون بده.</p>
+</div>
+
+<div class="card hide" id="tl">
+<div class="big">🔒</div><h1>منوی معلم</h1>
+<input id="tpw" type="password" placeholder="رمز عبور" autocomplete="off">
+<div class="note" id="tmsg"></div>
+<button class="btn" id="tok">ورود</button>
+<button class="btn alt" id="tcan">بازگشت</button>
+</div>
+
+<div class="card hide" id="tp">
+<h1>👩‍🏫 منوی معلم</h1>
+<p class="note">رمزینه‌ی بچه‌ها رو (هر کدوم تو یه خط) اینجا بچسبون:</p>
+<textarea id="tcodes" placeholder="Ali Rezaei|17|820|9:41|0|5|AB12"></textarea>
+<button class="btn" id="tchk">✅ بررسی و ساخت کارنامه</button>
+<div class="note" id="tsum"></div>
+<div class="tw" id="tout"></div>
+<button class="btn alt hide" id="tcopy">📋 کپی لیست</button>
+<button class="btn alt" id="trst">🗑️ اجازه‌ی آزمون دوباره روی این دستگاه</button>
+<button class="btn alt" id="tx">خروج</button>
+</div>
+
+<button class="tlink" id="tbtn">🔒 منوی معلم</button>
+</div>
+
+<script>
+var N=20,HP='KTYB',SALT='#dm7Q',KEY='dmx1';
+var name='',seed=0,I=0,pts=0,cor=0,lvl=2,stk=0,res=[],lvs=[],t0=0,t1=0,sw=0,qs=0,done=0,ml=2,cur=null,locked=true,typed='',tmr=null,active=0,TLm=40;
+var $=function(i){return document.getElementById(i)};
+var fa=function(s){return String(s).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})};
+function hnum(s){var x=7;for(var i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))%1000003;return x}
+function hash(s){return hnum(s).toString(36).toUpperCase()}
+function mb(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function R(r,a,b){return a+Math.floor(r()*(b-a+1))}
+function nz(r,a,b){var n;do{n=R(r,a,b)}while(n%10===0);return n}
+function num(n,p){return {n:n,p:p}}
+function fmt(n,p){var s=String(n);while(s.length<p+1)s='0'+s;if(p>0){s=s.slice(0,-p)+'.'+s.slice(-p);s=s.replace(/0+$/,'').replace(/\.$/,'')}return s}
+function S(x){return fa(fmt(x.n,x.p)).replace('.','/')}
+function shuffle(a,r){for(var i=a.length-1;i>0;i--){var j=R(r,0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function ops(r,l){
+if(l===1){var a=num(R(r,2,9),1),b=num(R(r,2,9),0);return r()<.5?[a,b]:[b,a]}
+if(l===2)return [num(R(r,2,9),1),num(R(r,2,9),1)];
+if(l===3)return r()<.5?[num(nz(r,11,99),1),num(R(r,3,9),0)]:[num(nz(r,11,99),1),num(R(r,2,9),1)];
+if(l===4){var t=R(r,0,2);return t===0?[num(nz(r,11,99),2),num(R(r,2,9),0)]:t===1?[num(R(r,2,9),1),num(nz(r,11,99),2)]:[num(nz(r,11,99),1),num(nz(r,11,39),1)]}
+var u=r();return u<.5?[num(nz(r,11,99),1),num(nz(r,11,99),1)]:u<.75?[num(nz(r,101,399),2),num(R(r,2,9),0)]:[num(nz(r,11,99),2),num(R(r,2,9),1)]}
+function mcOpts(P,a,b,r){
+var key=function(x){return fmt(x.n,x.p)},seen={},c=[];seen[key(P)]=1;
+var Pp=Math.max(a.p,b.p),sm=num(a.n*Math.pow(10,Pp-a.p)+b.n*Math.pow(10,Pp-b.p),Pp);
+[num(P.n,P.p-1),num(P.n,P.p+1),num(P.n,P.p+2),num(P.n,P.p-2),sm].forEach(function(x){if(x.p>=0&&!seen[key(x)]){seen[key(x)]=1;c.push(x)}});
+return shuffle([P].concat(shuffle(c,r).slice(0,3)),r)}
+function gen(i,l){
+var r=mb(seed+i*7919+l*131),o=ops(r,l),a=o[0],b=o[1],P=num(a.n*b.n,a.p+b.p),k=r(),d={right:P,kind:'mc',label:'ضرب اعشار',text:'',expr:S(a)+' × '+S(b)};
+d.ex=fa(a.n)+' × '+fa(b.n)+' = '+fa(a.n*b.n)+' ، جمع ارقام اعشار: '+fa(a.p)+' + '+fa(b.p)+' = '+fa(P.p)+' ، پس جواب: '+S(P);
+if(l<=3&&k<.12){var e=R(r,1,3),bs=num(nz(r,11,999),R(r,1,2)),q=bs.p-e;
+P=q>=0?num(bs.n,q):num(bs.n*Math.pow(10,-q),0);d.right=P;d.label='ضرب در ۱۰، ۱۰۰ و ۱۰۰۰';d.expr=S(bs)+' × '+fa(Math.pow(10,e));
+d.ex='ضرب در '+fa(Math.pow(10,e))+' یعنی ممیز '+fa(e)+' رقم به راست می‌ره: '+S(P);
+d.kind=r()<.5?'mc':'in';if(d.kind==='mc')d.opts=mcOpts(P,num(bs.n,bs.p),num(0,0),r).slice(0,4);
+if(d.kind==='mc'){var s2={},f=[P];s2[fmt(P.n,P.p)]=1;[1,2,3,4].forEach(function(z){var x=z<=bs.p+e?num(bs.n,Math.max(0,bs.p+z-3)):num(bs.n,bs.p+z);if(!s2[fmt(x.n,x.p)]){s2[fmt(x.n,x.p)]=1;f.push(x)}});d.opts=shuffle(f.slice(0,4),r)}
+return d}
+if(l>=2&&k<.35){var w=R(r,0,3);d.label='مسئله‌ی کلامی';d.expr='';d.kind='in';
+d.text=['هر متر پارچه '+S(a)+' هزار تومنه. '+S(b)+' متر چند هزار تومن می‌شه؟','هر لیتر شیر '+S(a)+' هزار تومنه. قیمت '+S(b)+' لیتر چند هزار تومنه؟','دوچرخه‌سوار با سرعت '+S(a)+' کیلومتر در ساعت می‌ره. در '+S(b)+' ساعت چند کیلومتر طی می‌کنه؟','هر متر مربع کاشی '+S(a)+' کیلوگرم وزن داره. '+S(b)+' متر مربع چند کیلوگرمه؟'][w];return d}
+if(l>=2&&k<.5){d.label='جای ممیز';d.text='می‌دونیم '+fa(a.n)+' × '+fa(b.n)+' = '+fa(a.n*b.n)+' . جای ممیز رو تو جواب پیدا کن:';d.opts=mcOpts(P,a,b,r);return d}
+if(k<.75){d.kind='in';return d}
+d.opts=mcOpts(P,a,b,r);return d}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({n:name,i:I,p:pts,c:cor,l:lvl,s:stk,r:res,v:lvs,t0:t0,t1:t1,w:sw,q:qs,d:done,m:ml}))}catch(e){}}
+function drawSeg(){var h='';for(var i=0;i<N;i++)h+='<i class="'+(res[i]===1?'ok':res[i]===0?'bad':i===I?'cur':'')+'"></i>';$('seg').innerHTML=h;$('pt').textContent='⭐ '+fa(pts);$('stk').textContent='🔥 '+fa(stk)}
+var LN=['مبتدی','پایه','متوسط','پیشرفته','نابغه'];
+function showQ(){
+locked=false;typed='';active=1;cur=gen(I,lvl);lvs[I]=lvl;TLm=30+lvl*10;
+if(!qs)qs=Date.now();save();
+$('fb').classList.add('hide');$('who').textContent='👤 '+name.split(' ')[0];
+$('qn').textContent='سؤال '+fa(I+1)+' از '+fa(N);$('lvl').textContent='سطح '+fa(lvl)+' · '+LN[lvl-1];
+$('qt').innerHTML='<small class="note">'+cur.label+'</small>'+(cur.text?'<br>'+cur.text:'');$('expr').textContent=cur.expr;
+var A=$('ans');A.innerHTML='';
+if(cur.kind==='mc'){var g=document.createElement('div');g.className='opts';cur.opts.forEach(function(x){var b=document.createElement('button');b.className='opt';b.textContent=S(x);b.dataset.k=fmt(x.n,x.p);b.onclick=function(){submit(fmt(x.n,x.p),b)};g.appendChild(b)});A.appendChild(g)}
+else{A.innerHTML='<div class="dsp e" id="dsp">جواب رو با صفحه‌کلید بنویس</div><div class="pad" id="pad"></div><button class="btn" id="sub">ثبت پاسخ ✅</button>';
+var pd=$('pad');['7','8','9','4','5','6','1','2','3','.','0','⌫'].forEach(function(k){var b=document.createElement('button');b.textContent=k==='.'?'/':k==='⌫'?'⌫':fa(k);b.onclick=function(){key(k)};pd.appendChild(b)});
+$('sub').onclick=function(){submit(typed,null)}}
+drawSeg();clearInterval(tmr);tmr=setInterval(tick,200);tick()}
+function key(k){if(locked)return;if(k==='⌫')typed=typed.slice(0,-1);else if(k==='.'){if(typed.indexOf('.')<0)typed+=typed?'.':'0.'}else if(typed.length<9)typed+=k;
+var d=$('dsp');if(typed){d.className='dsp';d.textContent=fa(typed).replace('.','/')}else{d.className='dsp e';d.textContent='جواب رو با صفحه‌کلید بنویس'}}
+document.addEventListener('keydown',function(e){if(!active||locked||!cur||cur.kind!=='in')return;var k=e.key,m='۰۱۲۳۴۵۶۷۸۹'.indexOf(k);if(m>=0)k=String(m);
+if(/^\d$/.test(k))key(k);else if(k==='.'||k==='/'||k===','||k==='٫')key('.');else if(k==='Backspace')key('⌫');else if(k==='Enter')submit(typed,null)});
+function rem(){return TLm-(Date.now()-qs)/1000}
+function tick(){var r=rem(),f=$('rf');f.style.strokeDashoffset=138.2*(1-Math.max(0,r)/TLm);f.style.stroke=r<10?'var(--bad)':'var(--a)';$('rt').textContent=fa(Math.max(0,Math.ceil(r)));if(r<=0&&!locked)submit(null,null)}
+function norm(v){if(!v)return null;if(v.indexOf('.')>=0)v=v.replace(/0+$/,'').replace(/\.$/,'');v=v.replace(/^0+(?=\d)/,'');if(v[0]==='.')v='0'+v;return v||null}
+function submit(v,btn){
+if(locked)return;locked=true;clearInterval(tmr);
+var right=fmt(cur.right.n,cur.right.p),ok=cur.kind==='mc'?v===right:(norm(v)===right),r=Math.max(0,rem()),gain=ok?lvl*10+Math.round(5*r/TLm):0;
+if(cur.kind==='mc')Array.prototype.forEach.call($('ans').querySelectorAll('.opt'),function(x){x.disabled=true;if(x.dataset.k===right)x.classList.add('ok')});
+if(btn&&!ok)btn.classList.add('bad');
+if(cur.kind==='in'){Array.prototype.forEach.call($('ans').querySelectorAll('button'),function(x){x.disabled=true});var d=$('dsp');if(d.className.indexOf('e')>=0){d.className='dsp';d.textContent='—'}d.style.borderColor=ok?'var(--ok)':'var(--bad)'}
+res[I]=ok?1:0;if(ok){cor++;pts+=gain;stk++;if(stk%2===0)lvl=Math.min(5,lvl+1)}else{stk=0;lvl=Math.max(1,lvl-1)}
+if(lvl>ml)ml=lvl;I++;qs=0;save();drawSeg();
+$('fbt').textContent=ok?'✅ آفرین! +'+fa(gain)+' امتیاز':(v===null||v===''?'⏰ وقت تموم شد! ':'❌ نادرسته! ')+'جواب درست: '+S(cur.right);
+$('fbt').style.color=ok?'var(--ok)':'var(--bad)';$('fbx').textContent=cur.ex;
+$('next').textContent=I>=N?'دیدن نتیجه 🏁':'سؤال بعدی ➜';$('fb').classList.remove('hide');$('fb').scrollIntoView({behavior:'smooth',block:'nearest'})}
+$('next').onclick=function(){if(I>=N)finish();else showQ()};
+document.addEventListener('visibilitychange',function(){if(!active)return;if(document.hidden){sw++;save()}else{var w=$('warn');w.textContent='⚠️ خروج از صفحه ثبت شد ('+fa(sw)+' بار). معلم این رو می‌بینه!';w.classList.remove('hide')}});
+function finish(re){
+active=0;clearInterval(tmr);t1=re||Date.now();
+['s0','ex','tl','tp'].forEach(function(i){$(i).classList.add('hide')});$('end').classList.remove('hide');
+var sec=Math.round((t1-t0)/1000),mm=Math.floor(sec/60),ss=sec%60,tm=mm+':'+(ss<10?'0':'')+ss;
+var e=cor>=18?['🏆','نابغه‌ی اعشار!']:cor>=15?['🥇','عالی بود!']:cor>=12?['🥈','خوب بود!']:cor>=8?['💪','نیاز به تمرین بیشتر']:['📚','دوباره مرور کن'];
+$('emoji').textContent=e[0];$('endt').textContent=e[1];
+$('rrt').textContent=fa(cor)+'/'+fa(N);$('rrf').style.strokeDashoffset=377*(1-cor/N);
+$('ends').innerHTML=name+'<br>⭐ امتیاز: '+fa(pts)+' · ⏱️ زمان: '+fa(tm)+' · 🚀 بالاترین سطح: '+fa(ml)+(sw?'<br>⚠️ خروج از صفحه: '+fa(sw)+' بار':'');
+var h='';for(var l=1;l<=5;l++){var at=0,cc=0;res.forEach(function(x,i){if(lvs[i]===l){at++;cc+=x}});h+='<div class="lv"><span>سطح '+fa(l)+'</span><div class="bar"><i style="width:'+(at?cc/at*100:0)+'%"></i></div><span>'+fa(cc)+'/'+fa(at)+'</span></div>'}
+$('lvb').innerHTML=h;
+var core=name+'|'+cor+'|'+pts+'|'+tm+'|'+sw+'|'+ml;$('code').textContent=core+'|'+hash(core+SALT);done=1;save()}
+function cp(t,b,lab){var d=function(){b.textContent='✅ کپی شد!';setTimeout(function(){b.textContent=lab},2000)};
+var fb=function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();d()};
+try{navigator.clipboard.writeText(t).then(d,fb)}catch(e){fb()}}
+$('copy').onclick=function(){cp($('code').textContent,this,'📋 کپی رمزینه')};
+$('nm').oninput=function(){$('go').disabled=this.value.trim().length<3};
+$('go').onclick=function(){name=$('nm').value.trim().replace(/\|/g,' ');seed=hnum(name.toLowerCase())*977+13;t0=Date.now();$('s0').classList.add('hide');$('ex').classList.remove('hide');showQ()};
+function hideAll(){['s0','ex','end','tl','tp','tbtn'].forEach(function(i){$(i).classList.add('hide')})}
+$('tbtn').onclick=function(){active=0;clearInterval(tmr);hideAll();$('tpw').value='';$('tmsg').textContent='';$('tl').classList.remove('hide')};
+$('tcan').onclick=function(){location.reload()};$('tx').onclick=function(){location.reload()};
+$('tok').onclick=function(){if(hash($('tpw').value.trim())===HP){$('tl').classList.add('hide');$('tp').classList.remove('hide')}else $('tmsg').textContent='رمز اشتباهه ❌'};
+var listTxt='';
+$('tchk').onclick=function(){
+var rows=[],cnt={};
+$('tcodes').value.split(/\n+/).forEach(function(l){l=l.trim();if(!l)return;var p=l.split('|');
+if(p.length!==7){rows.push({name:l.slice(0,25),c:-1,pts:0,tm:'-',sw:'-',ml:'-',ok:0});return}
+var hs=p.pop().trim().toUpperCase(),ok=hash(p.join('|')+SALT)===hs,k=p[0].trim().toLowerCase();cnt[k]=(cnt[k]||0)+1;
+rows.push({name:p[0].trim(),key:k,c:parseInt(p[1],10)||0,pts:parseInt(p[2],10)||0,tm:p[3],sw:parseInt(p[4],10)||0,ml:p[5],ok:ok})});
+rows.sort(function(a,b){return b.c-a.c||b.pts-a.pts});
+var tb=document.createElement('table');tb.className='tb';var hd=tb.insertRow();
+['#','نام','درست','امتیاز','زمان','خروج','سطح','وضعیت'].forEach(function(t){var c=document.createElement('th');c.textContent=t;hd.appendChild(c)});
+var good=0,sum=0,out=[];
+rows.forEach(function(r,i){var tr=tb.insertRow(),dup=r.key&&cnt[r.key]>1,st=!r.ok?'❌ نامعتبر':(dup?'⚠️ تکراری':(r.sw>0?'👀 خروج':'✅ معتبر'));
+if(r.ok&&!dup){good++;sum+=r.c}
+[i+1,r.name,r.c<0?'-':r.c+'/'+N,r.pts,r.tm,r.sw,r.ml,st].forEach(function(v,j){var c=tr.insertCell();c.textContent=v;if(j===7)c.className=st.indexOf('✅')===0?'yes':'no'});
+out.push((i+1)+'. '+r.name+' — '+(r.c<0?'-':r.c+'/'+N)+' — امتیاز '+r.pts+' — '+r.tm+(r.sw?' — خروج '+r.sw:'')+(r.ok&&!dup?'':' (!)'))});
+var o=$('tout');o.innerHTML='';if(rows.length)o.appendChild(tb);
+$('tsum').textContent=rows.length?('تعداد: '+rows.length+' | معتبر: '+good+(good?' | میانگین: '+(sum/good).toFixed(1)+' از '+N:'')):'رمزینه‌ای وارد نشده.';
+listTxt=out.join('\n');$('tcopy').classList.toggle('hide',!rows.length)};
+$('tcopy').onclick=function(){cp(listTxt,this,'📋 کپی لیست')};
+var rs=0;$('trst').onclick=function(){if(!rs){rs=1;this.textContent='مطمئنی؟ دوباره بزن';return}try{localStorage.removeItem(KEY)}catch(e){}this.textContent='✅ پاک شد؛ خروج رو بزن'};
+(function(){var st=null;try{st=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(!st||!st.n)return;name=st.n;seed=hnum(name.toLowerCase())*977+13;I=st.i;pts=st.p;cor=st.c;lvl=st.l;stk=st.s;res=st.r||[];lvs=st.v||[];t0=st.t0;t1=st.t1||0;sw=st.w||0;qs=st.q||0;ml=st.m||2;
+$('s0').classList.add('hide');
+if(st.d){finish(st.t1);return}
+if(I>=N){finish();return}
+$('ex').classList.remove('hide');showQ()})();
+</script>
+</body>
+</html>
